@@ -1219,7 +1219,6 @@ document.addEventListener(
     }
 );
 
-
 /* =========================================================
    RESPUESTAS → SUPABASE
 ========================================================= */
@@ -1227,19 +1226,20 @@ document.addEventListener(
 function updateReplyCounter() {
 
     if (!replyMessage || !replyCounter) {
-
         return;
-
     }
 
-
+    // Muestra los caracteres escritos, sin establecer ningún límite.
     replyCounter.textContent =
-        `${replyMessage.value.length} / 1000`;
+        `${replyMessage.value.length} caracteres`;
 
 }
 
 
 if (replyMessage) {
+
+    // Elimina cualquier límite de caracteres del campo.
+    replyMessage.removeAttribute("maxlength");
 
     replyMessage.addEventListener(
         "input",
@@ -1352,7 +1352,6 @@ if (sendReply) {
     );
 
 }
-
 
 /* =========================================================
    ÁLBUM — NOMBRE DEL ARCHIVO
